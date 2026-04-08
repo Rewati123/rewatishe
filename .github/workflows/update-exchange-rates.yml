@@ -1,0 +1,105 @@
+name: Update Exchange Rates
+
+on:
+  schedule:
+    # Runs every day at 2:00 AM UTC
+    - cron: "0 2 * * *"
+  workflow_dispatch: # Allows manual trigger from Actions tab
+
+permissions:
+  contents: write  # REQUIRED to allow git push
+
+concurrency:
+  group: update-exchange-rates-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  update-rates:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fetch-depth: 0               # get full history so we can rebase/push safely
+          persist-credentials: true    # allow pushes using the token
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Fetch latest exchange rates
+        env:
+          EXCHANGE_RATE_API_KEY: ${{ secrets.EXCHANGE_RATE_API_KEY }}
+        run: |
+          echo "Fetching exchange rates..."
+          RESPONSE=$(curl -s "https://v6.exchangerate-api.com/v6/${EXCHANGE_RATE_API_KEY}/latest/USD")
+
+          if echo "$RESPONSE" | grep -q '"result":"success"'; then
+            echo "✅ Successfully fetched exchange rates"
+            echo "$RESPONSE" | jq '{
+              last_updated: .time_last_update_utc,
+              base: .base_code,
+              rates: .conversion_rates
+            }' > data/exchange-rates.json
+            echo "✅ Updated data/exchange-rates.json"
+          else
+            echo "❌ Failed to fetch exchange rates"
+            echo "$RESPONSE"
+            exit 1
+          fi
+
+      - name: Commit and push if changed
+        env:
+          GIT_AUTHOR_NAME: "github-actions[bot]"
+          GIT_AUTHOR_EMAIL: "github-actions[bot]@users.noreply.github.com"
+        run: |
+          set -euo pipefail
+
+          git config --local user.email "$GIT_AUTHOR_EMAIL"
+          git config --local user.name "$GIT_AUTHOR_NAME"
+
+          # Compute branch from GITHUB_REF (refs/heads/<branch>)
+          BRANCH=${GITHUB_REF#refs/heads/}
+          echo "Branch detected: $BRANCH"
+
+          # If you prefer automation never push directly to the protected prod branch,
+          # set AUTOMATION_ONLY=true and the job will push into "update/exchange-rates" instead.
+          AUTOMATION_ONLY=${AUTOMATION_ONLY:-false}
+          TARGET_BRANCH="$BRANCH"
+          if [ "$AUTOMATION_ONLY" = "true" ]; then
+            TARGET_BRANCH="update/exchange-rates"
+            echo "AUTOMATION_ONLY is true — pushing to $TARGET_BRANCH instead of $BRANCH"
+          fi
+
+          if git diff --quiet -- data/exchange-rates.json; then
+            echo "No changes to exchange rates"
+            exit 0
+          fi
+
+          git add data/exchange-rates.json
+          git commit -m "chore: update exchange rates [automated]" || {
+            echo "No commit created (maybe no staged changes)."
+            exit 0
+          }
+
+          # Ensure we have latest remote refs
+          git fetch origin --prune
+
+          # If we're pushing to the same branch on remote, rebase local work onto remote to avoid non-fast-forward
+          if [ "$TARGET_BRANCH" = "$BRANCH" ] && git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null 2>&1; then
+            echo "Rebasing onto origin/$BRANCH to integrate remote changes..."
+            # Use simple pull --rebase with autostash to integrate changes and avoid manual stash
+            git pull --rebase --autostash origin "$BRANCH" || {
+              echo "Rebase failed — aborting rebase and exiting so you can resolve conflicts."
+              git rebase --abort || true
+              exit 1
+            }
+          fi
+
+          # Push the change. If pushing directly to the branch fails because someone else pushed,
+          # the job will fail so it can be investigated. If AUTOMATION_ONLY=true we push to a dedicated branch.
+          git push origin "HEAD:$TARGET_BRANCH"
+          echo "✅ Successfully updated and pushed exchange rates"

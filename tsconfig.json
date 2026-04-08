@@ -1,0 +1,27 @@
+{
+  "compilerOptions": {
+    "lib": ["dom", "dom.iterable", "esnext"],
+    "allowJs": true,
+    "target": "ES6",
+    "skipLibCheck": true,
+    "strict": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "preserve",
+    "incremental": true,
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ],
+    "paths": {
+      "@/*": ["./*"]
+    }
+  },
+  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts", "components/ui/dropdown-menu.tsx", "components/sellerlanding/TrustSection.jsx", "components/sellerlanding/TestimonialsSection.jsx", "components/sellerlanding/SellerFooter.jsx", "components/sellerlanding/IntroductionSection.jsx", "components/sellerlanding/HowItWorksSection.jsx", "components/sellerlanding/HeroSection.jsx", "components/sellerlanding/Header.jsx", "components/sellerlanding/FAQSection.jsx", "components/sellerlanding/EligibilitySection.jsx", "components/sellerlanding/CountryCodeSelect.jsx", "components/sellerlanding/BenefitsSection.jsx", "components/sellerlanding/ApplicationForm.jsx", "components/buyer-landing/Footerbuyer.jsx", "components/buyer-landing/WhyShop.jsx", "components/buyer-landing/SocialProof.jsx", "components/buyer-landing/SignupForm.jsx", "components/buyer-landing/Hero.jsx", "components/buyer-landing/Header.jsx", "components/buyer-landing/Difference.jsx", "components/buyer-landing/Categories.jsx"],
+  "exclude": ["node_modules"]
+}

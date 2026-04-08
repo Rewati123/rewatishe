@@ -1,0 +1,934 @@
+{
+  "shipping_templates_by_country": {
+    "IN": {
+      "country_name": "India",
+      "currency": "INR",
+      "templates": [
+        {
+          "template_id": "in_standard",
+          "profile_name": "Standard Delivery",
+          "description": "Affordable shipping across India",
+          "icon": "🚚",
+          "shipping_zones": [
+            {
+              "zone": "metro_cities",
+              "countries": ["IN"],
+              "states": ["DL", "MH", "KA", "TN", "WB", "GJ"],
+              "rates": [
+                {"min_order": 0, "max_order": 500, "fee": 50},
+                {"min_order": 500, "max_order": 1000, "fee": 40},
+                {"min_order": 1000, "max_order": null, "fee": 30}
+              ]
+            },
+            {
+              "zone": "rest_of_india",
+              "countries": ["IN"],
+              "rates": [
+                {"min_order": 0, "max_order": 500, "fee": 70},
+                {"min_order": 500, "max_order": 1000, "fee": 60},
+                {"min_order": 1000, "max_order": null, "fee": 50}
+              ]
+            }
+          ],
+          "processing_time_min": 1,
+          "processing_time_max": 3,
+          "free_shipping_threshold": 999,
+          "delivery_metadata": {
+            "estimated_delivery_days": "3-5",
+            "carriers": ["Bluedart", "Delhivery", "DTDC"]
+          }
+        },
+        {
+          "template_id": "in_express",
+          "profile_name": "Express Delivery",
+          "description": "Fast delivery for urgent orders",
+          "icon": "⚡",
+          "shipping_zones": [
+            {
+              "zone": "all_india",
+              "countries": ["IN"],
+              "rates": [
+                {"min_order": 0, "max_order": null, "fee": 120}
+              ]
+            }
+          ],
+          "processing_time_min": 1,
+          "processing_time_max": 2,
+          "free_shipping_threshold": 1499,
+          "delivery_metadata": {
+            "estimated_delivery_days": "1-2",
+            "carriers": ["Bluedart Express", "Delhivery Express"]
+          }
+        },
+        {
+          "template_id": "in_free_shipping",
+          "profile_name": "Free Shipping",
+          "description": "Free delivery on orders above ₹499",
+          "icon": "🎁",
+          "shipping_zones": [
+            {
+              "zone": "all_india",
+              "countries": ["IN"],
+              "rates": [
+                {"min_order": 0, "max_order": 499, "fee": 60},
+                {"min_order": 499, "max_order": null, "fee": 0}
+              ]
+            }
+          ],
+          "processing_time_min": 2,
+          "processing_time_max": 4,
+          "free_shipping_threshold": 499,
+          "delivery_metadata": {
+            "estimated_delivery_days": "4-7",
+            "carriers": ["India Post", "Ecom Express"]
+          }
+        }
+      ]
+    },
+
+    "US": {
+      "country_name": "United States",
+      "currency": "USD",
+      "templates": [
+        {
+          "template_id": "us_standard",
+          "profile_name": "Standard Shipping",
+          "description": "Affordable shipping across the US",
+          "icon": "🚚",
+          "shipping_zones": [
+            {
+              "zone": "contiguous_us",
+              "countries": ["US"],
+              "states": ["AL", "AZ", "AR", "CA", "CO", "CT", "DE", "FL", "GA", "ID", "IL", "IN", "IA", "KS", "KY", "LA", "ME", "MD", "MA", "MI", "MN", "MS", "MO", "MT", "NE", "NV", "NH", "NJ", "NM", "NY", "NC", "ND", "OH", "OK", "OR", "PA", "RI", "SC", "SD", "TN", "TX", "UT", "VT", "VA", "WA", "WV", "WI", "WY", "DC"],
+              "rates": [
+                {"min_order": 0, "max_order": 50, "fee": 6.99},
+                {"min_order": 50, "max_order": 100, "fee": 4.99},
+                {"min_order": 100, "max_order": null, "fee": 0}
+              ]
+            },
+            {
+              "zone": "alaska_hawaii",
+              "countries": ["US"],
+              "states": ["AK", "HI"],
+              "rates": [
+                {"min_order": 0, "max_order": null, "fee": 15.99}
+              ]
+            }
+          ],
+          "processing_time_min": 1,
+          "processing_time_max": 3,
+          "free_shipping_threshold": 100,
+          "delivery_metadata": {
+            "estimated_delivery_days": "5-7",
+            "carriers": ["USPS Priority Mail", "UPS Ground"]
+          }
+        },
+        {
+          "template_id": "us_express",
+          "profile_name": "Express Shipping",
+          "description": "Fast 2-3 day delivery",
+          "icon": "⚡",
+          "shipping_zones": [
+            {
+              "zone": "all_us",
+              "countries": ["US"],
+              "rates": [
+                {"min_order": 0, "max_order": null, "fee": 14.99}
+              ]
+            }
+          ],
+          "processing_time_min": 1,
+          "processing_time_max": 1,
+          "free_shipping_threshold": 200,
+          "delivery_metadata": {
+            "estimated_delivery_days": "2-3",
+            "carriers": ["FedEx 2Day", "UPS 2nd Day Air"]
+          }
+        },
+        {
+          "template_id": "us_free_shipping",
+          "profile_name": "Free Shipping",
+          "description": "Free shipping on orders over $75",
+          "icon": "🎁",
+          "shipping_zones": [
+            {
+              "zone": "contiguous_us",
+              "countries": ["US"],
+              "states": ["AL", "AZ", "AR", "CA", "CO", "CT", "DE", "FL", "GA", "ID", "IL", "IN", "IA", "KS", "KY", "LA", "ME", "MD", "MA", "MI", "MN", "MS", "MO", "MT", "NE", "NV", "NH", "NJ", "NM", "NY", "NC", "ND", "OH", "OK", "OR", "PA", "RI", "SC", "SD", "TN", "TX", "UT", "VT", "VA", "WA", "WV", "WI", "WY", "DC"],
+              "rates": [
+                {"min_order": 0, "max_order": 75, "fee": 5.99},
+                {"min_order": 75, "max_order": null, "fee": 0}
+              ]
+            }
+          ],
+          "processing_time_min": 2,
+          "processing_time_max": 4,
+          "free_shipping_threshold": 75,
+          "delivery_metadata": {
+            "estimated_delivery_days": "5-8",
+            "carriers": ["USPS Ground Advantage"]
+          }
+        }
+      ]
+    },
+
+    "GB": {
+      "country_name": "United Kingdom",
+      "currency": "GBP",
+      "templates": [
+        {
+          "template_id": "uk_standard",
+          "profile_name": "Standard UK Delivery",
+          "description": "Reliable delivery across the UK",
+          "icon": "🚚",
+          "shipping_zones": [
+            {
+              "zone": "mainland_uk",
+              "countries": ["GB"],
+              "regions": ["England", "Wales", "Scotland"],
+              "rates": [
+                {"min_order": 0, "max_order": 25, "fee": 3.99},
+                {"min_order": 25, "max_order": 50, "fee": 2.99},
+                {"min_order": 50, "max_order": null, "fee": 0}
+              ]
+            },
+            {
+              "zone": "highlands_islands",
+              "countries": ["GB"],
+              "postcodes": ["AB", "BT", "HS", "IV", "KA27", "KA28", "KW", "PA", "PH", "ZE"],
+              "rates": [
+                {"min_order": 0, "max_order": null, "fee": 7.99}
+              ]
+            },
+            {
+              "zone": "northern_ireland",
+              "countries": ["GB"],
+              "regions": ["Northern Ireland"],
+              "rates": [
+                {"min_order": 0, "max_order": 50, "fee": 4.99},
+                {"min_order": 50, "max_order": null, "fee": 2.99}
+              ]
+            }
+          ],
+          "processing_time_min": 1,
+          "processing_time_max": 2,
+          "free_shipping_threshold": 50,
+          "delivery_metadata": {
+            "estimated_delivery_days": "2-3",
+            "carriers": ["Royal Mail 2nd Class", "DPD Standard"]
+          }
+        },
+        {
+          "template_id": "uk_next_day",
+          "profile_name": "Next Day Delivery",
+          "description": "Fast next-day delivery service",
+          "icon": "⚡",
+          "shipping_zones": [
+            {
+              "zone": "uk_mainland",
+              "countries": ["GB"],
+              "rates": [
+                {"min_order": 0, "max_order": null, "fee": 7.99}
+              ]
+            }
+          ],
+          "processing_time_min": 1,
+          "processing_time_max": 1,
+          "free_shipping_threshold": 100,
+          "delivery_metadata": {
+            "estimated_delivery_days": "1",
+            "carriers": ["DPD Next Day", "Royal Mail Tracked 24"],
+            "cutoff_time": "14:00"
+          }
+        },
+        {
+          "template_id": "uk_free_delivery",
+          "profile_name": "Free UK Delivery",
+          "description": "Free delivery on all orders over £30",
+          "icon": "🎁",
+          "shipping_zones": [
+            {
+              "zone": "all_uk",
+              "countries": ["GB"],
+              "rates": [
+                {"min_order": 0, "max_order": 30, "fee": 3.95},
+                {"min_order": 30, "max_order": null, "fee": 0}
+              ]
+            }
+          ],
+          "processing_time_min": 1,
+          "processing_time_max": 3,
+          "free_shipping_threshold": 30,
+          "delivery_metadata": {
+            "estimated_delivery_days": "3-5",
+            "carriers": ["Royal Mail 2nd Class", "Hermes"]
+          }
+        }
+      ]
+    },
+
+    "DE": {
+      "country_name": "Germany",
+      "currency": "EUR",
+      "templates": [
+        {
+          "template_id": "de_standard",
+          "profile_name": "Standardlieferung",
+          "description": "Zuverlässige Lieferung in ganz Deutschland",
+          "icon": "🚚",
+          "shipping_zones": [
+            {
+              "zone": "germany_mainland",
+              "countries": ["DE"],
+              "rates": [
+                {"min_order": 0, "max_order": 30, "fee": 4.90},
+                {"min_order": 30, "max_order": 50, "fee": 2.90},
+                {"min_order": 50, "max_order": null, "fee": 0}
+              ]
+            }
+          ],
+          "processing_time_min": 1,
+          "processing_time_max": 2,
+          "free_shipping_threshold": 50,
+          "delivery_metadata": {
+            "estimated_delivery_days": "2-3",
+            "carriers": ["DHL Paket", "Hermes"]
+          }
+        },
+        {
+          "template_id": "de_express",
+          "profile_name": "Express-Lieferung",
+          "description": "Schnelle Zustellung am nächsten Werktag",
+          "icon": "⚡",
+          "shipping_zones": [
+            {
+              "zone": "all_germany",
+              "countries": ["DE"],
+              "rates": [
+                {"min_order": 0, "max_order": null, "fee": 8.90}
+              ]
+            }
+          ],
+          "processing_time_min": 1,
+          "processing_time_max": 1,
+          "free_shipping_threshold": 80,
+          "delivery_metadata": {
+            "estimated_delivery_days": "1",
+            "carriers": ["DHL Express", "UPS Express"],
+            "cutoff_time": "12:00"
+          }
+        },
+        {
+          "template_id": "de_free_shipping",
+          "profile_name": "Kostenloser Versand",
+          "description": "Kostenloser Versand ab 40€ Bestellwert",
+          "icon": "🎁",
+          "shipping_zones": [
+            {
+              "zone": "germany_mainland",
+              "countries": ["DE"],
+              "rates": [
+                {"min_order": 0, "max_order": 40, "fee": 3.90},
+                {"min_order": 40, "max_order": null, "fee": 0}
+              ]
+            }
+          ],
+          "processing_time_min": 2,
+          "processing_time_max": 4,
+          "free_shipping_threshold": 40,
+          "delivery_metadata": {
+            "estimated_delivery_days": "3-5",
+            "carriers": ["Deutsche Post", "Hermes"]
+          }
+        }
+      ]
+    },
+
+    "FR": {
+      "country_name": "France",
+      "currency": "EUR",
+      "templates": [
+        {
+          "template_id": "fr_standard",
+          "profile_name": "Livraison Standard",
+          "description": "Livraison fiable dans toute la France",
+          "icon": "🚚",
+          "shipping_zones": [
+            {
+              "zone": "metropolitan_france",
+              "countries": ["FR"],
+              "rates": [
+                {"min_order": 0, "max_order": 40, "fee": 5.90},
+                {"min_order": 40, "max_order": 60, "fee": 3.90},
+                {"min_order": 60, "max_order": null, "fee": 0}
+              ]
+            },
+            {
+              "zone": "corsica",
+              "countries": ["FR"],
+              "regions": ["Corse"],
+              "rates": [
+                {"min_order": 0, "max_order": null, "fee": 12.90}
+              ]
+            }
+          ],
+          "processing_time_min": 1,
+          "processing_time_max": 3,
+          "free_shipping_threshold": 60,
+          "delivery_metadata": {
+            "estimated_delivery_days": "3-4",
+            "carriers": ["Colissimo", "Chronopost"]
+          }
+        },
+        {
+          "template_id": "fr_express",
+          "profile_name": "Livraison Express",
+          "description": "Livraison rapide en 24-48h",
+          "icon": "⚡",
+          "shipping_zones": [
+            {
+              "zone": "mainland_france",
+              "countries": ["FR"],
+              "rates": [
+                {"min_order": 0, "max_order": null, "fee": 9.90}
+              ]
+            }
+          ],
+          "processing_time_min": 1,
+          "processing_time_max": 1,
+          "free_shipping_threshold": 100,
+          "delivery_metadata": {
+            "estimated_delivery_days": "1-2",
+            "carriers": ["Chronopost 24h", "DPD France"]
+          }
+        },
+        {
+          "template_id": "fr_free_shipping",
+          "profile_name": "Livraison Gratuite",
+          "description": "Livraison gratuite à partir de 50€",
+          "icon": "🎁",
+          "shipping_zones": [
+            {
+              "zone": "metropolitan_france",
+              "countries": ["FR"],
+              "rates": [
+                {"min_order": 0, "max_order": 50, "fee": 4.90},
+                {"min_order": 50, "max_order": null, "fee": 0}
+              ]
+            }
+          ],
+          "processing_time_min": 2,
+          "processing_time_max": 5,
+          "free_shipping_threshold": 50,
+          "delivery_metadata": {
+            "estimated_delivery_days": "4-6",
+            "carriers": ["La Poste", "Mondial Relay"]
+          }
+        }
+      ]
+    },
+
+    "IT": {
+      "country_name": "Italy",
+      "currency": "EUR",
+      "templates": [
+        {
+          "template_id": "it_standard",
+          "profile_name": "Consegna Standard",
+          "description": "Consegna affidabile in tutta Italia",
+          "icon": "🚚",
+          "shipping_zones": [
+            {
+              "zone": "north_italy",
+              "countries": ["IT"],
+              "regions": ["Piemonte", "Lombardia", "Veneto", "Emilia-Romagna"],
+              "rates": [
+                {"min_order": 0, "max_order": 35, "fee": 4.90},
+                {"min_order": 35, "max_order": 60, "fee": 3.90},
+                {"min_order": 60, "max_order": null, "fee": 0}
+              ]
+            },
+            {
+              "zone": "south_islands",
+              "countries": ["IT"],
+              "regions": ["Sicilia", "Sardegna", "Calabria", "Puglia"],
+              "rates": [
+                {"min_order": 0, "max_order": null, "fee": 8.90}
+              ]
+            }
+          ],
+          "processing_time_min": 1,
+          "processing_time_max": 3,
+          "free_shipping_threshold": 60,
+          "delivery_metadata": {
+            "estimated_delivery_days": "3-5",
+            "carriers": ["Poste Italiane", "BRT"]
+          }
+        },
+        {
+          "template_id": "it_express",
+          "profile_name": "Consegna Espressa",
+          "description": "Consegna veloce in 24-48 ore",
+          "icon": "⚡",
+          "shipping_zones": [
+            {
+              "zone": "mainland_italy",
+              "countries": ["IT"],
+              "rates": [
+                {"min_order": 0, "max_order": null, "fee": 11.90}
+              ]
+            }
+          ],
+          "processing_time_min": 1,
+          "processing_time_max": 1,
+          "free_shipping_threshold": 120,
+          "delivery_metadata": {
+            "estimated_delivery_days": "1-2",
+            "carriers": ["DHL Express Italia", "SDA Express"]
+          }
+        },
+        {
+          "template_id": "it_free_shipping",
+          "profile_name": "Spedizione Gratuita",
+          "description": "Spedizione gratuita oltre 45€",
+          "icon": "🎁",
+          "shipping_zones": [
+            {
+              "zone": "north_italy",
+              "countries": ["IT"],
+              "regions": ["Piemonte", "Lombardia", "Veneto", "Emilia-Romagna"],
+              "rates": [
+                {"min_order": 0, "max_order": 45, "fee": 4.50},
+                {"min_order": 45, "max_order": null, "fee": 0}
+              ]
+            }
+          ],
+          "processing_time_min": 2,
+          "processing_time_max": 4,
+          "free_shipping_threshold": 45,
+          "delivery_metadata": {
+            "estimated_delivery_days": "4-6",
+            "carriers": ["Poste Italiane", "Bartolini"]
+          }
+        }
+      ]
+    },
+
+    "ES": {
+      "country_name": "Spain",
+      "currency": "EUR",
+      "templates": [
+        {
+          "template_id": "es_standard",
+          "profile_name": "Envío Estándar",
+          "description": "Entrega fiable en toda España",
+          "icon": "🚚",
+          "shipping_zones": [
+            {
+              "zone": "peninsula",
+              "countries": ["ES"],
+              "rates": [
+                {"min_order": 0, "max_order": 30, "fee": 4.95},
+                {"min_order": 30, "max_order": 50, "fee": 2.95},
+                {"min_order": 50, "max_order": null, "fee": 0}
+              ]
+            },
+            {
+              "zone": "islands",
+              "countries": ["ES"],
+              "regions": ["Islas Baleares", "Islas Canarias"],
+              "rates": [
+                {"min_order": 0, "max_order": null, "fee": 9.95}
+              ]
+            }
+          ],
+          "processing_time_min": 1,
+          "processing_time_max": 3,
+          "free_shipping_threshold": 50,
+          "delivery_metadata": {
+            "estimated_delivery_days": "3-4",
+            "carriers": ["Correos", "Seur"]
+          }
+        },
+        {
+          "template_id": "es_express",
+          "profile_name": "Envío Express",
+          "description": "Entrega rápida en 24-48 horas",
+          "icon": "⚡",
+          "shipping_zones": [
+            {
+              "zone": "peninsula",
+              "countries": ["ES"],
+              "rates": [
+                {"min_order": 0, "max_order": null, "fee": 8.95}
+              ]
+            }
+          ],
+          "processing_time_min": 1,
+          "processing_time_max": 1,
+          "free_shipping_threshold": 80,
+          "delivery_metadata": {
+            "estimated_delivery_days": "1-2",
+            "carriers": ["MRW", "DHL Express Spain"]
+          }
+        },
+        {
+          "template_id": "es_free_shipping",
+          "profile_name": "Envío Gratis",
+          "description": "Envío gratuito a partir de 40€",
+          "icon": "🎁",
+          "shipping_zones": [
+            {
+              "zone": "peninsula",
+              "countries": ["ES"],
+              "rates": [
+                {"min_order": 0, "max_order": 40, "fee": 3.95},
+                {"min_order": 40, "max_order": null, "fee": 0}
+              ]
+            }
+          ],
+          "processing_time_min": 2,
+          "processing_time_max": 4,
+          "free_shipping_threshold": 40,
+          "delivery_metadata": {
+            "estimated_delivery_days": "4-6",
+            "carriers": ["Correos", "Nacex"]
+          }
+        }
+      ]
+    },
+
+    "AE": {
+      "country_name": "United Arab Emirates",
+      "currency": "AED",
+      "templates": [
+        {
+          "template_id": "ae_standard",
+          "profile_name": "Standard Delivery",
+          "description": "Reliable delivery across UAE",
+          "icon": "🚚",
+          "shipping_zones": [
+            {
+              "zone": "dubai_abu_dhabi",
+              "countries": ["AE"],
+              "emirates": ["Dubai", "Abu Dhabi"],
+              "rates": [
+                {"min_order": 0, "max_order": 100, "fee": 15},
+                {"min_order": 100, "max_order": 200, "fee": 10},
+                {"min_order": 200, "max_order": null, "fee": 0}
+              ]
+            },
+            {
+              "zone": "other_emirates",
+              "countries": ["AE"],
+              "rates": [
+                {"min_order": 0, "max_order": null, "fee": 25}
+              ]
+            }
+          ],
+          "processing_time_min": 1,
+          "processing_time_max": 2,
+          "free_shipping_threshold": 200,
+          "delivery_metadata": {
+            "estimated_delivery_days": "2-3",
+            "carriers": ["Aramex", "Emirates Post"]
+          }
+        },
+        {
+          "template_id": "ae_express",
+          "profile_name": "Express Delivery",
+          "description": "Same or next day delivery",
+          "icon": "⚡",
+          "shipping_zones": [
+            {
+              "zone": "all_uae",
+              "countries": ["AE"],
+              "rates": [
+                {"min_order": 0, "max_order": null, "fee": 35}
+              ]
+            }
+          ],
+          "processing_time_min": 1,
+          "processing_time_max": 1,
+          "free_shipping_threshold": 300,
+          "delivery_metadata": {
+            "estimated_delivery_days": "1",
+            "carriers": ["Fetchr", "DHL Express UAE"],
+            "cutoff_time": "16:00"
+          }
+        },
+        {
+          "template_id": "ae_free_shipping",
+          "profile_name": "Free Shipping",
+          "description": "Free delivery on orders over 150 AED",
+          "icon": "🎁",
+          "shipping_zones": [
+            {
+              "zone": "all_uae",
+              "countries": ["AE"],
+              "rates": [
+                {"min_order": 0, "max_order": 150, "fee": 12},
+                {"min_order": 150, "max_order": null, "fee": 0}
+              ]
+            }
+          ],
+          "processing_time_min": 2,
+          "processing_time_max": 3,
+          "free_shipping_threshold": 150,
+          "delivery_metadata": {
+            "estimated_delivery_days": "3-4",
+            "carriers": ["Emirates Post", "Aramex"]
+          }
+        }
+      ]
+    },
+
+    "SG": {
+      "country_name": "Singapore",
+      "currency": "SGD",
+      "templates": [
+        {
+          "template_id": "sg_standard",
+          "profile_name": "Standard Delivery",
+          "description": "Island-wide delivery in Singapore",
+          "icon": "🚚",
+          "shipping_zones": [
+            {
+              "zone": "all_singapore",
+              "countries": ["SG"],
+              "rates": [
+                {"min_order": 0, "max_order": 30, "fee": 4.90},
+                {"min_order": 30, "max_order": 50, "fee": 2.90},
+                {"min_order": 50, "max_order": null, "fee": 0}
+              ]
+            }
+          ],
+          "processing_time_min": 1,
+          "processing_time_max": 2,
+          "free_shipping_threshold": 50,
+          "delivery_metadata": {
+            "estimated_delivery_days": "1-2",
+            "carriers": ["Ninja Van", "SingPost"]
+          }
+        },
+        {
+          "template_id": "sg_same_day",
+          "profile_name": "Same Day Delivery",
+          "description": "Delivery on the same day",
+          "icon": "⚡",
+          "shipping_zones": [
+            {
+              "zone": "singapore",
+              "countries": ["SG"],
+              "rates": [
+                {"min_order": 0, "max_order": null, "fee": 9.90}
+              ]
+            }
+          ],
+          "processing_time_min": 1,
+          "processing_time_max": 1,
+          "free_shipping_threshold": 80,
+          "delivery_metadata": {
+            "estimated_delivery_days": "Same Day",
+            "carriers": ["Lalamove", "GrabExpress"],
+            "cutoff_time": "15:00"
+          }
+        },
+        {
+          "template_id": "sg_free_shipping",
+          "profile_name": "Free Shipping",
+          "description": "Free delivery on orders over $40",
+          "icon": "🎁",
+          "shipping_zones": [
+            {
+              "zone": "all_singapore",
+              "countries": ["SG"],
+              "rates": [
+                {"min_order": 0, "max_order": 40, "fee": 3.90},
+                {"min_order": 40, "max_order": null, "fee": 0}
+              ]
+            }
+          ],
+          "processing_time_min": 1,
+          "processing_time_max": 3,
+          "free_shipping_threshold": 40,
+          "delivery_metadata": {
+            "estimated_delivery_days": "2-3",
+            "carriers": ["SingPost", "Ninja Van"]
+          }
+        }
+      ]
+    },
+
+    "JP": {
+      "country_name": "Japan",
+      "currency": "JPY",
+      "templates": [
+        {
+          "template_id": "jp_standard",
+          "profile_name": "標準配送",
+          "description": "日本全国へのお届け",
+          "icon": "🚚",
+          "shipping_zones": [
+            {
+              "zone": "honshu",
+              "countries": ["JP"],
+              "regions": ["関東", "関西", "中部"],
+              "rates": [
+                {"min_order": 0, "max_order": 3000, "fee": 450},
+                {"min_order": 3000, "max_order": 5000, "fee": 300},
+                {"min_order": 5000, "max_order": null, "fee": 0}
+              ]
+            },
+            {
+              "zone": "other_islands",
+              "countries": ["JP"],
+              "regions": ["北海道", "九州", "四国", "沖縄"],
+              "rates": [
+                {"min_order": 0, "max_order": null, "fee": 850}
+              ]
+            }
+          ],
+          "processing_time_min": 1,
+          "processing_time_max": 3,
+          "free_shipping_threshold": 5000,
+          "delivery_metadata": {
+            "estimated_delivery_days": "2-4",
+            "carriers": ["ヤマト運輸", "佐川急便"]
+          }
+        },
+        {
+          "template_id": "jp_express",
+          "profile_name": "速達配送",
+          "description": "翌日または翌々日のお届け",
+          "icon": "⚡",
+          "shipping_zones": [
+            {
+              "zone": "main_islands",
+              "countries": ["JP"],
+              "rates": [
+                {"min_order": 0, "max_order": null, "fee": 1200}
+              ]
+            }
+          ],
+          "processing_time_min": 1,
+          "processing_time_max": 1,
+          "free_shipping_threshold": 10000,
+          "delivery_metadata": {
+            "estimated_delivery_days": "1-2",
+            "carriers": ["ヤマト運輸の飛脚宅配便", "佐川急便のスピード便"]
+          }
+        },
+        {
+          "template_id": "jp_free_shipping",
+          "profile_name": "送料無料",
+          "description": "5000円以上のご注文で送料無料",
+          "icon": "🎁",
+          "shipping_zones": [
+            {
+              "zone": "honshu",
+              "countries": ["JP"],
+              "regions": ["関東", "関西", "中部"],
+              "rates": [
+                {"min_order": 0, "max_order": 5000, "fee": 400},
+                {"min_order": 5000, "max_order": null, "fee": 0}
+              ]
+            }
+          ],
+          "processing_time_min": 2,
+          "processing_time_max": 4,
+          "free_shipping_threshold": 5000,
+          "delivery_metadata": {
+            "estimated_delivery_days": "3-5",
+            "carriers": ["日本郵便", "ゆうパック"]
+          }
+        }
+      ]
+    },
+
+    "BR": {
+      "country_name": "Brazil",
+      "currency": "BRL",
+      "templates": [
+        {
+          "template_id": "br_standard",
+          "profile_name": "Entrega Padrão",
+          "description": "Entrega em todo o Brasil",
+          "icon": "🚚",
+          "shipping_zones": [
+            {
+              "zone": "south_southeast",
+              "countries": ["BR"],
+              "states": ["SP", "RJ", "MG", "ES", "PR", "SC", "RS"],
+              "rates": [
+                {"min_order": 0, "max_order": 100, "fee": 15.90},
+                {"min_order": 100, "max_order": 200, "fee": 10.90},
+                {"min_order": 200, "max_order": null, "fee": 0}
+              ]
+            },
+            {
+              "zone": "north_northeast",
+              "countries": ["BR"],
+              "rates": [
+                {"min_order": 0, "max_order": null, "fee": 29.90}
+              ]
+            }
+          ],
+          "processing_time_min": 2,
+          "processing_time_max": 4,
+          "free_shipping_threshold": 200,
+          "delivery_metadata": {
+            "estimated_delivery_days": "5-8",
+            "carriers": ["Correios", "Jadlog"]
+          }
+        },
+        {
+          "template_id": "br_express",
+          "profile_name": "Entrega Expressa",
+          "description": "Entrega rápida em 2-3 dias",
+          "icon": "⚡",
+          "shipping_zones": [
+            {
+              "zone": "major_cities",
+              "countries": ["BR"],
+              "rates": [
+                {"min_order": 0, "max_order": null, "fee": 34.90}
+              ]
+            }
+          ],
+          "processing_time_min": 1,
+          "processing_time_max": 2,
+          "free_shipping_threshold": 300,
+          "delivery_metadata": {
+            "estimated_delivery_days": "2-3",
+            "carriers": ["DHL Brasil", "UPS Brasil"]
+          }
+        },
+        {
+          "template_id": "br_free_shipping",
+          "profile_name": "Frete Grátis",
+          "description": "Frete grátis para pedidos acima de R$150",
+          "icon": "🎁",
+          "shipping_zones": [
+            {
+              "zone": "south_southeast",
+              "countries": ["BR"],
+              "states": ["SP", "RJ", "MG", "ES", "PR", "SC", "RS"],
+              "rates": [
+                {"min_order": 0, "max_order": 150, "fee": 12.90},
+                {"min_order": 150, "max_order": null, "fee": 0}
+              ]
+            }
+          ],
+          "processing_time_min": 3,
+          "processing_time_max": 5,
+          "free_shipping_threshold": 150,
+          "delivery_metadata": {
+            "estimated_delivery_days": "7-10",
+            "carriers": ["Correios PAC", "Azul Cargo"]
+          }
+        }
+      ]
+    }
+  }
+}

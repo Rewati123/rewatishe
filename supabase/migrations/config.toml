@@ -1,0 +1,42 @@
+# The ID of your Supabase project
+project_id = "your_project_id_here"
+
+[api]
+# Port the API server will listen on
+port = 54321
+# Schemas to expose in the API. Tables, views and stored procedures in these schemas will get API endpoints.
+schemas = ["public", "graphql_public"]
+# Extra schemas to add to the search_path of every request
+extra_search_path = ["public", "extensions"]
+# The maximum number of rows to return from a table RPC call
+max_rows = 1000
+
+[auth]
+# The base URL of your website
+site_url = "http://localhost:3000"
+# A list of exact URLs that auth providers are permitted to redirect to post authentication
+additional_redirect_urls = ["https://yourdomain.com"]
+# How long tokens are valid for in seconds
+jwt_expiry = 3600
+# If disabled, the refresh token will never expire
+enable_refresh_token_rotation = true
+# Allow/disallow new user signups to your project
+enable_signup = true
+
+[auth.email]
+# Allow/disallow new user signups via email to your project
+enable_signup = true
+# If enabled, a user will be required to confirm any email change on both the old, and new email addresses
+double_confirm_changes = true
+# If enabled, users need to confirm their email address before signing in
+enable_confirmations = false
+
+# Use pre-defined map of claims
+[auth.jwt]
+default_group_name = "authenticated"
+admin_group_name = "service_role"
+namespace = "app_metadata"
+
+[db]
+# Port the database will listen on
+port = 54322

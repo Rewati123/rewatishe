@@ -1,0 +1,142 @@
+{
+  "info": {
+    "name": "Vendor Delivery Management API",
+    "description": "API collection for testing Shiprocket and Custom Shipping Partner endpoints",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{access_token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3000",
+      "type": "string"
+    },
+    {
+      "key": "access_token",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Shiprocket",
+      "item": [
+        {
+          "name": "Connect Shiprocket",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"your-shiprocket-email@example.com\",\n  \"password\": \"your-shiprocket-password\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/vendor/shipping/shiprocket/connect",
+              "host": ["{{base_url}}"],
+              "path": ["api", "vendor", "shipping", "shiprocket", "connect"]
+            },
+            "description": "Connect your Shiprocket account"
+          }
+        },
+        {
+          "name": "Get Shiprocket Status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/vendor/shipping/shiprocket/status",
+              "host": ["{{base_url}}"],
+              "path": ["api", "vendor", "shipping", "shiprocket", "status"]
+            },
+            "description": "Check Shiprocket connection status"
+          }
+        },
+        {
+          "name": "Disconnect Shiprocket",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/vendor/shipping/shiprocket/disconnect",
+              "host": ["{{base_url}}"],
+              "path": ["api", "vendor", "shipping", "shiprocket", "disconnect"]
+            },
+            "description": "Disconnect Shiprocket account"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Custom Shipping Partner",
+      "item": [
+        {
+          "name": "Create Custom Partner",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"partner_name\": \"Local Express Couriers\",\n  \"contact_person\": \"Rajesh Kumar\",\n  \"phone\": \"+91 9876543210\",\n  \"email\": \"contact@localexpress.com\",\n  \"website\": \"https://localexpress.com\",\n  \"tracking_url_template\": \"https://track.localexpress.com/?awb={TRACKING_NUMBER}\",\n  \"pickup_address\": {\n    \"address_line1\": \"123 Delivery Street\",\n    \"address_line2\": \"Near Main Market\",\n    \"city\": \"Mumbai\",\n    \"state\": \"Maharashtra\",\n    \"pincode\": \"400001\",\n    \"country\": \"India\"\n  },\n  \"service_areas\": [\"Mumbai\", \"Navi Mumbai\", \"Thane\"]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/vendor/shipping/custom/create",
+              "host": ["{{base_url}}"],
+              "path": ["api", "vendor", "shipping", "custom", "create"]
+            },
+            "description": "Add a new custom shipping partner"
+          }
+        },
+        {
+          "name": "List Custom Partners",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/vendor/shipping/custom/list",
+              "host": ["{{base_url}}"],
+              "path": ["api", "vendor", "shipping", "custom", "list"]
+            },
+            "description": "Get all custom shipping partners"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Shipping Providers",
+      "item": [
+        {
+          "name": "Get All Providers",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/vendor/shipping/providers",
+              "host": ["{{base_url}}"],
+              "path": ["api", "vendor", "shipping", "providers"]
+            },
+            "description": "Get all shipping providers (Shiprocket + Custom)"
+          }
+        }
+      ]
+    }
+  ]
+}

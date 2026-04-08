@@ -1,0 +1,32 @@
+{
+  "name": "SHEconomy: Free E-commerce Platform for Women Entrepreneurs",
+  "short_name": "SHEconomy",
+  "description": "SHEconomy is trusted by millions of women worldwide. The one-stop solution to build and buy from women-owned businesses globally. 0% Commissions. 100% Results.",
+  "icons": [
+    {
+      "src": "/favicon-16x16.png",
+      "sizes": "16x16",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon-32x32.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ],
+  "theme_color": "#e91e63",
+  "background_color": "#ffffff",
+  "display": "standalone",
+  "start_url": "/",
+  "scope": "/"
+}

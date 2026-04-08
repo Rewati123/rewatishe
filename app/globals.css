@@ -1,0 +1,724 @@
+/**
+ * SHEconomy Brand Colors
+ * Centralized color system for consistent branding across the platform
+ * Premium mobile-first design with elegant gradients and animations
+ */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* SHEconomy Premium Color System */
+    --background: 30 50% 98%;
+    --foreground: 20 25% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 20 25% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 20 25% 10%;
+
+    /* Primary Brand Colors */
+    --primary: 339 82% 46%; /* SHEconomy original: #D5175F */
+    --primary-foreground: 0 0% 98%;
+    --primary-glow: 350 90% 65%;
+
+    --secondary: 30 30% 95%;
+    --secondary-foreground: 20 25% 15%;
+
+    --muted: 30 20% 93%;
+    --muted-foreground: 20 15% 40%;
+
+    --accent: 35 100% 50%;
+    --accent-foreground: 20 25% 10%;
+
+    --success: 160 84% 39%;
+    --success-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 30 20% 90%;
+    --input: 30 20% 90%;
+    --ring: 339 82% 46%; /* SHEconomy brand color */
+
+    --radius: 1rem;
+
+    /* Premium gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(339 82% 46%) 0%, hsl(35 100% 50%) 100%);
+    --gradient-warm: linear-gradient(135deg, hsl(30 50% 98%) 0%, hsl(339 30% 95%) 50%, hsl(30 50% 98%) 100%);
+    --gradient-glass: linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.7) 100%);
+    --gradient-premium: linear-gradient(135deg, hsl(339 82% 46%) 0%, hsl(339 90% 45%) 50%, hsl(35 100% 50%) 100%);
+    
+    /* Shadows */
+    --shadow-sm: 0 2px 8px -2px hsl(20 25% 10% / 0.06);
+    --shadow-md: 0 8px 24px -8px hsl(20 25% 10% / 0.1);
+    --shadow-lg: 0 16px 48px -12px hsl(20 25% 10% / 0.15);
+    --shadow-xl: 0 24px 64px -16px hsl(20 25% 10% / 0.2);
+    --shadow-glow: 0 0 60px -10px hsl(339 82% 46% / 0.4);
+    --shadow-card: 0 4px 24px -4px hsl(20 25% 10% / 0.08), 0 0 0 1px hsl(30 20% 90% / 0.5);
+
+    /* Sidebar */
+    --sidebar-background: 30 50% 98%;
+    --sidebar-foreground: 20 25% 15%;
+    --sidebar-primary: 339 82% 46%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 30 30% 95%;
+    --sidebar-accent-foreground: 20 25% 15%;
+    --sidebar-border: 30 20% 90%;
+    --sidebar-ring: 339 82% 46%;
+
+    /* SHEconomy Extended Brand Colors */
+    --brand-50: 330 100% 97%;
+    --brand-100: 330 100% 95%;
+    --brand-200: 330 100% 90%;
+    --brand-300: 330 100% 85%;
+    --brand-400: 330 100% 80%;
+    --brand-500: 339 82% 46%; /* Main brand color: #D5175F */
+    --brand-600: 339 82% 40%;
+    --brand-700: 339 82% 35%;
+    --brand-800: 339 82% 30%;
+    --brand-900: 339 82% 25%;
+    --brand-950: 339 82% 20%;
+
+    /* Charts */
+    --chart-1: 12 76% 61%;
+    --chart-2: 173 58% 39%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+  }
+
+  .dark {
+    --background: 20 20% 8%;
+    --foreground: 30 50% 98%;
+
+    --card: 20 18% 12%;
+    --card-foreground: 30 50% 98%;
+
+    --popover: 20 18% 12%;
+    --popover-foreground: 30 50% 98%;
+
+    /* Primary Brand Colors - Dark */
+    --primary: 339 82% 50%; /* Brighter for dark mode */
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 350 90% 70%;
+
+    --secondary: 20 15% 18%;
+    --secondary-foreground: 30 50% 98%;
+
+    --muted: 20 15% 20%;
+    --muted-foreground: 30 20% 60%;
+
+    --accent: 35 100% 55%;
+    --accent-foreground: 20 25% 10%;
+
+    --success: 160 84% 45%;
+    --success-foreground: 0 0% 100%;
+
+    --destructive: 0 62% 35%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 20 15% 22%;
+    --input: 20 15% 22%;
+    --ring: 339 82% 50%;
+
+    --sidebar-background: 20 20% 8%;
+    --sidebar-foreground: 30 50% 98%;
+    --sidebar-primary: 339 82% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 20 15% 18%;
+    --sidebar-accent-foreground: 30 50% 98%;
+    --sidebar-border: 20 15% 22%;
+    --sidebar-ring: 339 82% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Outfit', system-ui, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Outfit', system-ui, sans-serif;
+    font-weight: 600;
+  }
+}
+
+@layer components {
+  /* Section Containers */
+  .section-container {
+    @apply max-w-7xl mx-auto px-5 sm:px-6 lg:px-8;
+  }
+
+  /* Mobile app-like safe areas */
+  .safe-area-top {
+    padding-top: env(safe-area-inset-top, 0);
+  }
+  
+  .safe-area-bottom {
+    padding-bottom: env(safe-area-inset-bottom, 0);
+  }
+
+  /* Mobile-first touch-friendly spacing */
+  .touch-target {
+    @apply min-h-[44px] min-w-[44px];
+  }
+
+  /* Gradient Utilities */
+  .gradient-text {
+    background: var(--gradient-hero);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .gradient-bg {
+    background: var(--gradient-hero);
+  }
+
+  /* Card Styles */
+  .card-elevated {
+    @apply bg-card rounded-2xl border border-border/50;
+    box-shadow: var(--shadow-card);
+    backdrop-filter: blur(20px);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .card-elevated:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-4px);
+  }
+
+  .card-glass {
+    background: var(--gradient-glass);
+    backdrop-filter: blur(24px);
+    border: 1px solid hsl(var(--border) / 0.5);
+    @apply rounded-3xl;
+  }
+
+  /* Button Styles */
+  .btn-glow {
+    box-shadow: var(--shadow-glow);
+  }
+
+  /* Input Styles */
+  .input-premium {
+    @apply h-14 text-base rounded-xl border-2 border-border/60 bg-background/80 backdrop-blur-sm;
+    @apply focus:border-primary focus:ring-4 focus:ring-primary/10;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .input-premium:focus {
+    box-shadow: 0 0 0 4px hsl(var(--primary) / 0.1), var(--shadow-md);
+  }
+
+  /* Form Elements */
+  .floating-label {
+    @apply absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground pointer-events-none;
+    transition: all 0.2s ease;
+  }
+
+  .floating-label.active {
+    @apply top-2 text-xs text-primary font-medium;
+  }
+
+  /* Badge Styles */
+  .badge-premium {
+    @apply inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-medium;
+    background: linear-gradient(135deg, hsl(var(--primary) / 0.1), hsl(var(--accent) / 0.1));
+    border: 1px solid hsl(var(--primary) / 0.2);
+    color: hsl(var(--primary));
+  }
+
+  /* Stat Card */
+  .stat-card {
+    @apply relative overflow-hidden rounded-2xl p-6 text-center;
+    background: linear-gradient(135deg, hsl(var(--card)) 0%, hsl(var(--secondary)) 100%);
+    box-shadow: var(--shadow-md);
+  }
+
+  .stat-card::before {
+    content: '';
+    @apply absolute inset-0 opacity-50;
+    background: radial-gradient(circle at 50% 0%, hsl(var(--primary) / 0.15), transparent 70%);
+  }
+
+  /* Brand-specific button variants */
+  .btn-primary {
+    @apply bg-brand text-white hover:bg-brand-600 focus:ring-brand focus:ring-2 focus:ring-offset-2;
+  }
+  
+  .btn-secondary {
+    @apply bg-brand-100 text-brand-700 hover:bg-brand-200 focus:ring-brand focus:ring-2 focus:ring-offset-2;
+  }
+  
+  .btn-outline {
+    @apply border border-brand text-brand hover:bg-brand-50 focus:ring-brand focus:ring-2 focus:ring-offset-2;
+  }
+  
+  /* Input styles */
+  .input-default {
+    @apply border-gray-300 focus:border-brand focus:ring-brand;
+  }
+  
+  .input-error {
+    @apply border-red-300 focus:border-red-500 focus:ring-red-500;
+  }
+  
+  /* Brand badge styles */
+  .badge-primary {
+    @apply bg-brand text-white;
+  }
+  
+  .badge-secondary {
+    @apply bg-brand-100 text-brand-700;
+  }
+  
+  .badge-outline {
+    @apply border border-brand text-brand;
+  }
+  
+  /* Link styles */
+  .link-primary {
+    @apply text-brand hover:text-brand-700;
+  }
+  
+  .link-secondary {
+    @apply text-brand-600 hover:text-brand-800;
+  }
+}
+
+@layer utilities {
+  /* Animation utilities */
+  .animate-fade-in {
+    animation: fadeIn 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-pulse-glow {
+    animation: pulseGlow 3s ease-in-out infinite;
+  }
+
+  .animate-gradient {
+    background-size: 200% 200%;
+    animation: gradientShift 8s ease infinite;
+  }
+
+  .animate-pulse-subtle {
+    animation: pulseSoft 2s ease-in-out infinite;
+  }
+
+  .animate-slide-left {
+    animation: slideLeft 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+
+  .animate-bounce-in {
+    animation: bounceIn 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+  }
+
+  /* Animation delays */
+  .delay-100 { animation-delay: 0.1s; }
+  .delay-200 { animation-delay: 0.2s; }
+  .delay-300 { animation-delay: 0.3s; }
+  .delay-400 { animation-delay: 0.4s; }
+  .delay-500 { animation-delay: 0.5s; }
+
+  /* Text utilities */
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  /* Scrollbar utilities */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Brand color utilities */
+  .bg-brand { background-color: hsl(var(--brand-500)); }
+  .bg-brand-50 { background-color: hsl(var(--brand-50)); }
+  .bg-brand-100 { background-color: hsl(var(--brand-100)); }
+  .bg-brand-200 { background-color: hsl(var(--brand-200)); }
+  .bg-brand-300 { background-color: hsl(var(--brand-300)); }
+  .bg-brand-400 { background-color: hsl(var(--brand-400)); }
+  .bg-brand-500 { background-color: hsl(var(--brand-500)); }
+  .bg-brand-600 { background-color: hsl(var(--brand-600)); }
+  .bg-brand-700 { background-color: hsl(var(--brand-700)); }
+  .bg-brand-800 { background-color: hsl(var(--brand-800)); }
+  .bg-brand-900 { background-color: hsl(var(--brand-900)); }
+  
+  .text-brand { color: hsl(var(--brand-500)); }
+  .text-brand-50 { color: hsl(var(--brand-50)); }
+  .text-brand-100 { color: hsl(var(--brand-100)); }
+  .text-brand-200 { color: hsl(var(--brand-200)); }
+  .text-brand-300 { color: hsl(var(--brand-300)); }
+  .text-brand-400 { color: hsl(var(--brand-400)); }
+  .text-brand-500 { color: hsl(var(--brand-500)); }
+  .text-brand-600 { color: hsl(var(--brand-600)); }
+  .text-brand-700 { color: hsl(var(--brand-700)); }
+  .text-brand-800 { color: hsl(var(--brand-800)); }
+  .text-brand-900 { color: hsl(var(--brand-900)); }
+  
+  .border-brand { border-color: hsl(var(--brand-500)); }
+  .border-brand-100 { border-color: hsl(var(--brand-100)); }
+  .border-brand-200 { border-color: hsl(var(--brand-200)); }
+  .border-brand-300 { border-color: hsl(var(--brand-300)); }
+  .border-brand-400 { border-color: hsl(var(--brand-400)); }
+  .border-brand-500 { border-color: hsl(var(--brand-500)); }
+  .border-brand-600 { border-color: hsl(var(--brand-600)); }
+  .border-brand-700 { border-color: hsl(var(--brand-700)); }
+  
+  .ring-brand { --ring-color: hsl(var(--brand-500)); }
+  .ring-brand-300 { --ring-color: hsl(var(--brand-300)); }
+  .ring-brand-500 { --ring-color: hsl(var(--brand-500)); }
+}
+
+/* Animation Keyframes */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { 
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to { 
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from { 
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to { 
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { 
+    box-shadow: 0 0 40px -10px hsl(339 82% 46% / 0.4);
+  }
+  50% { 
+    box-shadow: 0 0 60px -5px hsl(339 82% 46% / 0.6);
+  }
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes pulseSoft {
+  0%, 100% { 
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% { 
+    opacity: 0.9;
+    transform: scale(1.02);
+  }
+}
+
+@keyframes slideLeft {
+  from { 
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to { 
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes bounceIn {
+  0% { 
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  50% { 
+    transform: scale(1.05);
+  }
+  70% { 
+    transform: scale(0.9);
+  }
+  100% { 
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* HTML content styles */
+.post-content a.hash,
+.html-content a.hash {
+  @apply text-blue-600 hover:underline font-medium;
+}
+
+.post-content a:not(.hash),
+.html-content a:not(.hash) {
+  @apply text-blue-600 hover:underline;
+}
+
+.html-content {
+  @apply break-words;
+}
+
+.html-content br {
+  @apply block;
+}
+
+.html-content p {
+  @apply mb-2;
+}
+
+.html-content p:last-child {
+  @apply mb-0;
+}
+
+
+/* Custom Media Player Slider Styles */
+
+/* Video Progress Bar - Pink Gradient */
+.video-progress-slider [data-radix-slider-range] {
+  background: linear-gradient(to right, rgb(219, 39, 119), rgb(244, 114, 182)) !important;
+}
+
+.video-progress-slider [data-radix-slider-thumb] {
+  background: white !important;
+  border: none !important;
+  width: 12px !important;
+  height: 12px !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* Video Volume Slider - Pink */
+.video-volume-slider [data-radix-slider-range] {
+  background: rgb(219, 39, 119) !important;
+}
+
+.video-volume-slider [data-radix-slider-thumb] {
+  background: rgb(219, 39, 119) !important;
+  border: none !important;
+  width: 12px !important;
+  height: 12px !important;
+}
+
+/* Audio Progress Bar - White to Pink Gradient */
+.audio-progress-slider [data-radix-slider-range] {
+  background: linear-gradient(to right, white, rgb(251, 207, 232)) !important;
+}
+
+.audio-progress-slider [data-radix-slider-thumb] {
+  background: white !important;
+  border: none !important;
+  width: 16px !important;
+  height: 16px !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2) !important;
+}
+
+/* Audio Volume Slider - White */
+.audio-volume-slider [data-radix-slider-range] {
+  background: white !important;
+}
+
+.audio-volume-slider [data-radix-slider-thumb] {
+  background: white !important;
+  border: none !important;
+  width: 16px !important;
+  height: 16px !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2) !important;
+}
+
+/* Slider Track */
+.media-slider [data-radix-slider-track] {
+  position: relative;
+  flex-grow: 1;
+  border-radius: 9999px;
+  cursor: pointer;
+}
+
+/* Hide thumb on non-hover for cleaner look */
+.media-slider:not(:hover) [data-radix-slider-thumb] {
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.media-slider:hover [data-radix-slider-thumb] {
+  opacity: 1;
+  transition: opacity 0.2s;
+}
+
+
+/* For webkit browsers (Chrome, Safari, Edge) */
+.scrollbar-custom::-webkit-scrollbar {
+  height: 6px;
+}
+
+.scrollbar-custom::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 3px;
+}
+
+.scrollbar-custom::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 3px;
+}
+
+.scrollbar-custom::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+/* For Firefox */
+.scrollbar-custom {
+  scrollbar-width: thin;
+  scrollbar-color: #888 #f1f1f1;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────── */
+/* CMS Image+Text Layout Blocks                                               */
+/* Generated by the markdown editor via :::image-left, :::image-right,       */
+/* and :::image-center blocks. !important overrides Tailwind prose resets.   */
+/* ─────────────────────────────────────────────────────────────────────────── */
+
+/* ── Shared image slot styles ─────────────────────────────────────────────── */
+/* Covers both BEM (__image) and legacy (.cms-img-layout-image) selectors     */
+.cms-img-layout-left__image,
+.cms-img-layout-right__image,
+.cms-img-layout-left .cms-img-layout-image {   /* legacy backward-compat */
+  flex: 0 0 40% !important;
+  max-width: 40% !important;
+  margin: 0 !important;
+}
+
+.cms-img-layout-center__image {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 0 1rem 0 !important;
+}
+
+/* All image slots: reset prose img margins */
+.cms-img-layout-left__image img,
+.cms-img-layout-left__image .layout-img,
+.cms-img-layout-right__image img,
+.cms-img-layout-right__image .layout-img,
+.cms-img-layout-center__image img,
+.cms-img-layout-center__image .layout-img,
+.cms-img-layout-left .cms-img-layout-image img {   /* legacy */
+  width: 100% !important;
+  height: auto !important;
+  border-radius: 0.75rem !important;
+  display: block !important;
+  margin: 0 !important;
+  max-width: 100% !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  object-fit: cover;
+}
+
+/* ── Shared text/content slot styles ──────────────────────────────────────── */
+.cms-img-layout-left__content,
+.cms-img-layout-right__content,
+.cms-img-layout-center__content,
+.cms-img-layout-left .cms-img-layout-content {   /* legacy */
+  flex: 1 1 0% !important;
+  min-width: 0 !important;
+  font-size: 1rem;
+  line-height: 1.75;
+  color: inherit;
+  margin: 0 !important;
+}
+
+/* ── Layout: Image LEFT + Text RIGHT ─────────────────────────────────────── */
+.cms-img-layout-left {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: flex-start !important;
+  gap: 1.5rem !important;
+  margin: 2rem 0 !important;
+  width: 100% !important;
+}
+
+/* ── Layout: Text LEFT + Image RIGHT ─────────────────────────────────────── */
+.cms-img-layout-right {
+  display: flex !important;
+  flex-direction: row-reverse !important;   /* image slot comes last in DOM but renders right */
+  align-items: flex-start !important;
+  gap: 1.5rem !important;
+  margin: 2rem 0 !important;
+  width: 100% !important;
+}
+
+/* ── Layout: Full-width Image TOP + Text BELOW ───────────────────────────── */
+.cms-img-layout-center {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 1rem !important;
+  margin: 2rem 0 !important;
+  width: 100% !important;
+  text-align: center;
+}
+
+.cms-img-layout-center .cms-img-layout-center__content {
+  text-align: left;       /* reset center for body text readability */
+  width: 100% !important;
+}
+
+/* ── Text alignment utility classes (:::align-* blocks) ──────────────────── */
+/* Used by both the editor preview and the blog reader.                       */
+/* CSS classes work for all 4 alignment values including justify.             */
+.cms-text-align-left    { text-align: left    !important; }
+.cms-text-align-center  { text-align: center  !important; }
+.cms-text-align-right   { text-align: right   !important; }
+.cms-text-align-justify { text-align: justify !important; }
+
+/* ── Mobile: all layouts stack vertically ─────────────────────────────────── */
+@media (max-width: 640px) {
+  .cms-img-layout-left,
+  .cms-img-layout-right {
+    flex-direction: column !important;
+    gap: 1rem !important;
+  }
+
+  .cms-img-layout-left__image,
+  .cms-img-layout-right__image,
+  .cms-img-layout-left .cms-img-layout-image {
+    flex: 0 0 100% !important;
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+}

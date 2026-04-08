@@ -1,0 +1,157 @@
+/* WhatsApp-like styles */
+
+/* Custom scrollbar for chat areas */
+.scrollbar-thin {
+  scrollbar-width: thin;
+}
+
+.scrollbar-thumb-gray-300::-webkit-scrollbar {
+  width: 6px;
+}
+
+.scrollbar-thumb-gray-300::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-thumb-gray-300::-webkit-scrollbar-thumb {
+  background-color: #d1d5db;
+  border-radius: 3px;
+}
+
+.scrollbar-thumb-gray-300::-webkit-scrollbar-thumb:hover {
+  background-color: #9ca3af;
+}
+
+.scrollbar-track-transparent::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* WhatsApp green theme */
+.bg-whatsapp-green {
+  background-color: #25d366;
+}
+
+.bg-whatsapp-green-dark {
+  background-color: #075e54;
+}
+
+.bg-whatsapp-teal {
+  background-color: #128c7e;
+}
+
+.bg-whatsapp-light-green {
+  background-color: #dcf8c6;
+}
+
+.bg-whatsapp-blue {
+  background-color: #34b7f1;
+}
+
+.bg-whatsapp-gray {
+  background-color: #ece5dd;
+}
+
+/* Message bubble styles */
+.message-bubble-sent {
+  background-color: #dcf8c6;
+  border-radius: 7.5px 7.5px 7.5px 7.5px;
+}
+
+.message-bubble-received {
+  background-color: #ffffff;
+  border-radius: 7.5px 7.5px 7.5px 7.5px;
+}
+
+/* Chat background pattern */
+.whatsapp-chat-bg {
+  background-color: #e5ddd5;
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Ccircle cx='30' cy='30' r='1'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Smooth transitions */
+.transition-smooth {
+  transition: all 0.2s ease-in-out;
+}
+
+/* Mobile responsive adjustments */
+@media (max-width: 768px) {
+  .mobile-chat-header {
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+  
+  .mobile-message-input {
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+}
+
+/* Focus styles for better accessibility */
+.focus-ring:focus {
+  outline: 2px solid #25d366;
+  outline-offset: 2px;
+}
+
+/* Hover effects */
+.hover-bg-gray:hover {
+  background-color: rgba(0, 0, 0, 0.04);
+}
+
+/* Online indicator pulse animation */
+@keyframes pulse-green {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.animate-pulse-green {
+  animation: pulse-green 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Message time stamp styles */
+.message-time {
+  font-size: 11px;
+  color: rgba(0, 0, 0, 0.45);
+  margin-top: 2px;
+}
+
+/* Attachment menu styles */
+.attachment-menu {
+  box-shadow: 0 2px 5px 0 rgba(11, 20, 26, 0.26), 0 2px 10px 0 rgba(11, 20, 26, 0.16);
+}
+
+/* Emoji picker styles */
+.emoji-picker {
+  box-shadow: 0 2px 5px 0 rgba(11, 20, 26, 0.26), 0 2px 10px 0 rgba(11, 20, 26, 0.16);
+  border-radius: 8px;
+  background: white;
+}
+
+/* Typing indicator animation */
+@keyframes typing-dot {
+  0%, 60%, 100% {
+    transform: translateY(0);
+  }
+  30% {
+    transform: translateY(-10px);
+  }
+}
+
+.typing-dot {
+  animation: typing-dot 1.4s infinite ease-in-out;
+}
+
+.typing-dot:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.typing-dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.typing-dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
